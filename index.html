@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ringta Scripts | Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Geist', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        .minimal-card {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            transition: all 0.2s ease;
+        }
+
+        .minimal-card:hover {
+            border-color: #000000;
+        }
+
+        .code-area {
+            background: #f4f4f5;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #e5e5e5;
+        }
+
+        .discord-bar {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 10px;
+        }
+
+        /* Prevent horizontal scroll on mobile */
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+
+    <!-- Top Bar -->
+    <header class="discord-bar py-3 px-4 text-center sticky top-0 z-50">
+        <a href="https://discord.com/invite/RINGTA" target="_blank" class="text-[10px] sm:text-xs font-bold tracking-widest hover:underline uppercase">
+            DISCORD SERVER: DISCORD.COM/INVITE/RINGTA
+        </a>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        
+        <!-- Brand Header -->
+        <div class="mb-12 sm:mb-16">
+            <h1 class="text-3xl sm:text-4xl font-light tracking-tighter mb-2">RINGTA SCRIPTS</h1>
+            <div class="h-1 w-12 bg-black"></div>
+        </div>
+
+        <!-- Scripts Container -->
+        <div id="scripts-list" class="space-y-16 sm:space-y-20">
+            <!-- Scripts injected here -->
+        </div>
+    </main>
+
+    <footer class="py-16 sm:py-20 text-center border-t border-gray-100 mt-20">
+        <p class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-400">© 2026 Ringta. Minimalist Script Repository.</p>
+    </footer>
+
+    <!-- Simple Toast -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-black text-white px-8 py-3 rounded-full text-[10px] font-bold opacity-0 transition-opacity pointer-events-none uppercase tracking-widest z-50 text-center whitespace-nowrap">
+        Script Copied
+    </div>
+
+    <script>
+        const scripts = [
+            {
+                title: "Dead Rails Script OP",
+                videoEmbed: "https://www.youtube.com/embed/l2scUjpHbNA",
+                code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/erewe23/deadrailsring.github.io/refs/heads/main/ringta.lua"))()'
+            },
+            {
+                title: "Forsaken Script OP",
+                videoEmbed: "https://www.youtube.com/embed/zM7U-C-OdD8",
+                code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/34f3f/forsaken.github.io/refs/heads/main/ringtabublik.lua"))()'
+            },
+            {
+                title: "Adopt Me Script OP",
+                videoEmbed: "https://www.youtube.com/embed/CVdr80ysshM",
+                code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/eeeiqjj876y/adoptme.github.io/refs/heads/main/ringta.lua"))()'
+            },
+            {
+                title: "99 NIGHTS IN THE FOREST SCRIPT OP",
+                videoEmbed: "https://www.youtube.com/embed/XrGRiPDdC-k",
+                code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/wehibuyfgyuwe/99nights.github.io/refs/heads/main/ringta.lua"))()'
+            },
+            {
+                title: "INK GAME SCRIPT OP",
+                videoEmbed: "https://www.youtube.com/embed/YGUcU43BmM8",
+                code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/wefwef34/inkgames.github.io/refs/heads/main/ringta.lua"))()'
+            }
+        ];
+
+        function renderScripts() {
+            const list = document.getElementById('scripts-list');
+            list.innerHTML = scripts.map(s => `
+                <div class="space-y-4 sm:space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end border-b border-black pb-2 gap-1">
+                        <h2 class="text-lg sm:text-xl font-bold tracking-tight uppercase">${s.title}</h2>
+                        <span class="text-[9px] sm:text-[10px] text-gray-400 font-bold uppercase tracking-widest">Release v1.0</span>
+                    </div>
+
+                    <div class="video-container shadow-sm">
+                        <iframe src="${s.videoEmbed}" frameborder="0" allowfullscreen></iframe>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-[9px] sm:text-[11px] font-bold tracking-[0.2em] text-gray-500 uppercase">WATCH FULL VIDEO FOR FULL TUTORIAL</p>
+                    </div>
+
+                    <div class="relative group">
+                        <div class="code-area p-4 sm:p-5 rounded text-[11px] sm:text-sm text-gray-700 break-all leading-relaxed pr-20 sm:pr-24">
+                            ${s.code}
+                        </div>
+                        <button onclick="copyScript('${s.code}')" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 bg-black text-white px-4 sm:px-6 py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest hover:bg-gray-800 transition">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyScript(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            const toast = document.getElementById('toast');
+            toast.style.opacity = '1';
+            setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+        }
+
+        renderScripts();
+    </script>
+</body>
+</html>
